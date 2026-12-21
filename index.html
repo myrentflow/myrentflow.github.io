@@ -4,40 +4,561 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#14532d" />
-    <meta name="description" content="Rent, bills, repairs and moving out in one place." />
-    <!-- The address of the app. When it moves, change it here and in the link below. -->
-    <meta http-equiv="refresh" content="0; url=https://d3ossogpfk83go.cloudfront.net" />
+    <title>MyRentFlow: rent, repairs and moving out, in one place</title>
+    <meta
+      name="description"
+      content="Tenants pay rent with an M-Pesa prompt and get a receipt. Landlords and caretakers see payments, empty units and repairs. Everyone sees only their own home."
+    />
+    <!-- What WhatsApp, Facebook and others show when the link is shared. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://myrentflow.github.io/" />
+    <meta
+      property="og:title"
+      content="MyRentFlow: rent, repairs and moving out, in one place"
+    />
+    <meta
+      property="og:description"
+      content="Pay rent with an M-Pesa prompt, report repairs, and see your home. For tenants, caretakers, landlords and property managers."
+    />
+    <meta
+      property="og:image"
+      content="https://myrentflow.github.io/assets/property-building.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="icon.svg" />
-    <title>MyRentFlow</title>
     <style>
+      :root {
+        --green: #14532d;
+        --green-soft: #e8f3ec;
+        --ink: #17211b;
+        --muted: #55625a;
+        --line: #dfe6e1;
+        --page: #f6f8f6;
+        --amber: #b45309;
+      }
+      * {
+        box-sizing: border-box;
+      }
       body {
         margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-content: center;
-        justify-items: center;
-        gap: 16px;
-        background: #f6f8f6;
-        color: #17211b;
-        font-family: system-ui, sans-serif;
+        background: var(--page);
+        color: var(--ink);
+        font:
+          17px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
       }
-      h1,
-      p {
-        margin: 0;
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
       }
       a {
-        padding: 12px 24px;
-        border-radius: 8px;
-        background: #14532d;
-        color: #fff;
+        color: var(--green);
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header.bar {
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      header.bar .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 64px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 20px;
+        color: var(--ink);
         text-decoration: none;
+      }
+      .button {
+        display: inline-block;
+        padding: 16px 32px;
+        border-radius: 12px;
+        background: var(--green);
+        color: #fff;
+        font-weight: 700;
+        font-size: 19px;
+        text-decoration: none;
+        box-shadow: 0 6px 18px rgb(20 83 45 / 0.25);
+      }
+      .button:hover,
+      .button:focus-visible {
+        background: #0f3f22;
+      }
+      .button.small {
+        padding: 10px 18px;
+        font-size: 16px;
+        box-shadow: none;
+      }
+      .hero {
+        padding-top: 64px;
+        padding-bottom: 48px;
+        display: grid;
+        gap: 40px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 6vw, 54px);
+        line-height: 1.1;
+        margin: 0 0 16px;
+        letter-spacing: -0.02em;
+      }
+      .hero p.lead {
+        font-size: 20px;
+        color: var(--muted);
+        margin: 0 0 28px;
+        max-width: 34em;
+      }
+      .hero .note {
+        margin: 14px 0 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .phone {
+        max-width: 280px;
+        margin: 0 auto;
+        border: 10px solid #17211b;
+        border-radius: 36px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgb(23 33 27 / 0.25);
+      }
+      section {
+        padding: 56px 0;
+      }
+      section.white {
+        background: #fff;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      h2 {
+        font-size: clamp(26px, 4vw, 36px);
+        line-height: 1.2;
+        margin: 0 0 8px;
+      }
+      .intro {
+        color: var(--muted);
+        margin: 0 0 32px;
+        max-width: 40em;
+      }
+      .cards {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      section.white .card {
+        background: var(--page);
+      }
+      .card h3 {
+        margin: 12px 0 8px;
+        font-size: 20px;
+      }
+      .card ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+      .card li + li {
+        margin-top: 4px;
+      }
+      .icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--green-soft);
+        display: grid;
+        place-items: center;
+      }
+      .steps {
+        counter-reset: step;
+      }
+      .steps .card h3::before {
+        counter-increment: step;
+        content: counter(step);
+        display: inline-grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        margin-right: 10px;
+        border-radius: 50%;
+        background: var(--green);
+        color: #fff;
+        font-size: 16px;
+      }
+      .callout {
+        margin-top: 24px;
+        padding: 18px 22px;
+        border-radius: 12px;
+        background: var(--green-soft);
+        border-left: 5px solid var(--green);
+      }
+      .shots {
+        display: grid;
+        gap: 20px;
+      }
+      .shot {
+        margin: 0;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .shot figcaption {
+        padding: 12px 16px;
+        color: var(--muted);
+        font-size: 15px;
+        border-top: 1px solid var(--line);
+      }
+      details {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0 20px;
+      }
+      details + details {
+        margin-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 18px 0;
+      }
+      details p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+      .end {
+        text-align: center;
+      }
+      .end p {
+        color: var(--muted);
+        margin: 0 auto 28px;
+        max-width: 32em;
+      }
+      footer {
+        padding: 32px 0 48px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      @media (min-width: 820px) {
+        .hero {
+          grid-template-columns: 1.3fr 1fr;
+          padding-top: 88px;
+          padding-bottom: 64px;
+        }
+        .shots {
+          grid-template-columns: 1fr 1fr;
+        }
+        .shots .wide {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 480px) {
+        .button {
+          display: block;
+          text-align: center;
+        }
+        header.bar .button.small {
+          display: inline-block;
+        }
       }
     </style>
   </head>
   <body>
-    <img src="icon.svg" alt="" width="64" height="64" />
-    <h1>MyRentFlow</h1>
-    <p>Opening the app…</p>
-    <a href="https://d3ossogpfk83go.cloudfront.net">Open MyRentFlow</a>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="./"
+          ><img src="icon.svg" alt="" width="36" height="36" />MyRentFlow</a
+        >
+        <a class="button small" href="https://d3ossogpfk83go.cloudfront.net"
+          >Open the app</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap hero">
+        <div>
+          <h1>Rent, repairs and moving out, in one place.</h1>
+          <p class="lead">
+            Tenants pay with an M-Pesa prompt and get a receipt straight away.
+            Landlords and caretakers see who paid, which units are empty and
+            which repairs are waiting. No more chasing payments on WhatsApp.
+          </p>
+          <!-- The address of the app. When it moves, change it here and in the other "Open" links. -->
+          <a class="button" href="https://d3ossogpfk83go.cloudfront.net"
+            >Open MyRentFlow</a
+          >
+          <p class="note">Works in your phone's browser. Nothing to install.</p>
+        </div>
+        <div class="phone">
+          <img
+            src="assets/tenant-phone.png"
+            width="390"
+            height="844"
+            alt="A tenant's home screen: the amount owed, and buttons to pay rent, report a repair or move out"
+          />
+        </div>
+      </div>
+
+      <section class="white">
+        <div class="wrap">
+          <h2>Made for everyone in the building</h2>
+          <p class="intro">
+            Each person sees only what belongs to them. A tenant never sees a
+            neighbour's bills or messages.
+          </p>
+          <div class="cards">
+            <article class="card">
+              <div class="icon" aria-hidden="true">
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#14532d"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"
+                  />
+                </svg>
+              </div>
+              <h3>Tenants</h3>
+              <ul>
+                <li>See what you owe: rent, water and electricity</li>
+                <li>Pay with M-Pesa and get a receipt</li>
+                <li>Report a repair with photos and follow it</li>
+                <li>Give notice and get your deposit back</li>
+              </ul>
+            </article>
+            <article class="card">
+              <div class="icon" aria-hidden="true">
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#14532d"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"
+                  />
+                </svg>
+              </div>
+              <h3>Caretakers and agencies</h3>
+              <ul>
+                <li>Every repair in one list, with messages and photos</li>
+                <li>Confirm payments made to the Till or Paybill</li>
+                <li>Read water and electricity meters</li>
+                <li>Invite new tenants by email</li>
+              </ul>
+            </article>
+            <article class="card">
+              <div class="icon" aria-hidden="true">
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#14532d"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="6" width="18" height="13" rx="2" />
+                  <path d="M3 10h18M7 15h3" />
+                </svg>
+              </div>
+              <h3>Landlords</h3>
+              <ul>
+                <li>See the rent that came in, per property</li>
+                <li>Know which units are empty or soon empty</li>
+                <li>Approve the cost of repairs</li>
+                <li>Print reports at the end of the month</li>
+              </ul>
+            </article>
+            <article class="card">
+              <div class="icon" aria-hidden="true">
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#14532d"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M8 8h2M8 12h2M8 16h2M2 21h20"
+                  />
+                </svg>
+              </div>
+              <h3>Property managers</h3>
+              <ul>
+                <li>Many properties and landlords in one place</li>
+                <li>A 3D view of each building, unit by unit</li>
+                <li>Bills made every month, by themselves</li>
+                <li>Staff with the right access, nothing more</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Paying rent, the easy way</h2>
+          <p class="intro">
+            No paybill numbers to copy, no screenshots of messages to send.
+          </p>
+          <div class="cards steps">
+            <div class="card">
+              <h3>Tap "Pay rent"</h3>
+              <p>MyRentFlow already knows what you owe this month.</p>
+            </div>
+            <div class="card">
+              <h3>Enter your M-Pesa PIN</h3>
+              <p>The usual M-Pesa prompt appears on your phone.</p>
+            </div>
+            <div class="card">
+              <h3>Get your receipt</h3>
+              <p>
+                A numbered receipt, for you and your landlord, at the same
+                moment.
+              </p>
+            </div>
+          </div>
+          <p class="callout">
+            <strong>Your money goes straight to the landlord.</strong>
+            MyRentFlow never holds rent or deposits. It only keeps the record,
+            so nobody has to argue about who paid what.
+          </p>
+        </div>
+      </section>
+
+      <section class="white">
+        <div class="wrap">
+          <h2>See it for yourself</h2>
+          <p class="intro">Screenshots with made-up people and homes.</p>
+          <div class="shots">
+            <figure class="shot wide">
+              <img
+                src="assets/property-building.png"
+                width="1280"
+                height="800"
+                loading="lazy"
+                alt="A building drawn in 3D, each unit coloured as filled, empty or moving out"
+              />
+              <figcaption>
+                Every building in 3D: green is filled, grey is empty, orange is
+                moving out.
+              </figcaption>
+            </figure>
+            <figure class="shot wide">
+              <img
+                src="assets/manager-home.png"
+                width="1280"
+                height="800"
+                loading="lazy"
+                alt="The manager's home: payments to confirm, repairs, empty units and each property"
+              />
+              <figcaption>
+                The manager's day at a glance: what is waiting, and how full
+                each property is.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Questions people ask</h2>
+          <details>
+            <summary>How does a tenant join?</summary>
+            <p>
+              The landlord, caretaker or manager invites them by email. The
+              tenant opens the link, creates a password and sees their home,
+              bills and receipts.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need a special M-Pesa setup?</summary>
+            <p>
+              No. Tenants can pay your Till or Paybill as they do today and type
+              in the M-Pesa code; you confirm it in the app. If you connect your
+              M-Pesa business account, the prompt appears on the tenant's phone
+              and the payment is confirmed by itself.
+            </p>
+          </details>
+          <details>
+            <summary>Who can see my information?</summary>
+            <p>
+              Only the people who need it. A tenant sees their own home and
+              payments. A caretaker sees the properties they look after. Nobody
+              from another building or another landlord sees anything.
+            </p>
+          </details>
+          <details>
+            <summary>Do I have to install anything?</summary>
+            <p>No. MyRentFlow opens in the browser on any phone or computer.</p>
+          </details>
+          <details>
+            <summary>Can a tenant who already lives there join?</summary>
+            <p>
+              Yes. Their first bill is simply the current month. Older rent and
+              the deposit are not billed again, because they were settled
+              before.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="white end">
+        <div class="wrap">
+          <h2>Ready to try it?</h2>
+          <p>
+            Create an account in a minute, add your first property, and invite
+            your tenants.
+          </p>
+          <a class="button" href="https://d3ossogpfk83go.cloudfront.net"
+            >Open MyRentFlow</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        Questions? <a href="https://github.com/2CHILON">Contact me</a>. <br />©
+        2026 MyRentFlow
+      </div>
+    </footer>
   </body>
 </html>
